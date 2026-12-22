@@ -1,28 +1,52 @@
-# Honeypot Ai — Graduation Project 
+# DotDecoy — Honeypot Dashboard
 
-This repository is for **Honeypot Dashboard and Usability Proposal**, a Graduation Project 1 (GP1) project. We propose a web dashboard that helps authorized students and administrators manage and monitor one existing honeypot in a controlled laboratory.
+Designed as a graduation project, DotDecoy is a prototype for managing and monitoring OpenCanary within a controlled lab. It tracks incoming events and visualizes them on a local dashboard.
 
-## Project Status
+## Prototype
 
-The project is in the design phase. The GP1 report documents the proposed architecture, use cases, interface mockups, and validation plan. This repository currently contains project information. Source code and test results are pending.
+The Windows prototype is in [DotDecoy-Prototype](DotDecoy-Prototype/). It uses OpenCanary to run decoy services and collect events in a controlled lab.
 
-## Proposed Features
+## How it works
 
-- Check the selected honeypot’s service status and show when it was last verified.
-- Allow administrators to start or stop the service and validate supported configuration changes.
-- Search recorded events by time, source address, and service.
-- Review notification delivery and export activity summaries tied to recorded events.
-- Optionally explain selected events or draft summaries for operator review.
+```text
+Setup wizard
+  |
+  v
+OpenCanary services
+|
+v
+opencanary.log -> Collector -> SQLite -> FastAPI -> Dashboard
+```
 
-## Proposed Technology
+## Features
 
-| Component | Technology |
-| --- | --- |
-| Web interface | React and Tailwind CSS |
-| Backend API | Python and FastAPI |
-| Local event storage | SQLite |
-| Honeypot | One existing engine, with Cowrie and OpenCanary under consideration |
+- **Setup wizard:** Choose decoy services and listening settings.
+- **Monitoring:** Review service status, events, sources, risk scores and honeytoken activity.
+- **Blocking:** Preview a proposed firewall command; it is not executed (dry run).
 
-## Planned Validation
+## Getting started
 
-Unit and integration tests will cover configuration validation, event collection and filtering, notification status, and report accuracy. A separate usability evaluation will compare routine tasks in the dashboard and terminal using task completion, elapsed time, errors, and participant feedback.
+**Environment:** Windows with Python 3.12. OpenCanary runs directly on Windows; Docker and WSL are not required.
+
+1. Open the [prototype folder](DotDecoy-Prototype/).
+2. Run `Setup.cmd` once to create the environment and install dependencies.
+3. Run `Start.cmd`, then open `http://127.0.0.1:8000/`.
+4. In the setup wizard, choose the services and listening settings, then apply and restart.
+
+For detailed setup and usage, see the [prototype README](DotDecoy-Prototype/README.md) (in Arabic).
+
+## Technology
+
+| Component | Technology | Role |
+| --- | --- | --- |
+| Runtime | Python 3.12 | Runs the prototype on Windows |
+| Honeypot | OpenCanary 0.9.10 | Runs decoy services and records events |
+| API server | FastAPI and Uvicorn | Serves the dashboard and API |
+| Storage | SQLite | Stores collected events |
+| Dashboard | HTML, CSS and JavaScript | Displays local status and activity |
+
+## Testing and scope
+
+In an isolated Python 3.12 staging environment, all 28 unit tests passed. OpenCanary 0.9.10 pins passlib 1.7.1, while the documented setup installs passlib 1.7.4 afterward; pip reports a dependency conflict.
+
+This is a prototype for a controlled lab. Keep the dashboard local and do not expose it to untrusted networks.
