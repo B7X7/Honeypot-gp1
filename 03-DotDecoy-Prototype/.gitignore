@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.db
+server.out
+server.err
+opencanary_process.txt
+opencanary.conf.bak
+decoy_web/
+opencanary.conf
+*.log
