@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+opencanary==0.9.10
+# OpenCanary pins passlib 1.7.1, which uses time.clock (removed in Python 3.8+).
+# Install this AFTER opencanary: pip install passlib==1.7.4

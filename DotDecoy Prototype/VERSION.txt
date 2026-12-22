@@ -1,0 +1,2 @@
+DotDecoy | Approved prototype | Studio without logo | 2026-12-13
+Run Start.cmd on the lab PC. Stop other DotDecoy instances first.
